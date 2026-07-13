@@ -1,6 +1,7 @@
 # 🛖 Hut Bazar: 2D Rural Market Simulation
 
 ![Project Preview](screenshots/preview1.png)
+![Project Preview 2](screenshots/preview2.png)
 
 A dynamic 2D computer graphics simulation of a traditional Bangladeshi rural market (Hut Bazar), built from scratch using **C++** and **OpenGL/GLUT**. 
 
