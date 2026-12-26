@@ -80,7 +80,7 @@ Hut-Bazar-OpenGL/
 
 ## Author
 
-**Md. Niazul Islam Naim** · [Portfolio](https://niazulnaimportfolio.vercel.app) · [GitHub](https://github.com/Niazul11)
+**Md. Niazul Islam Naim** · [Portfolio](https://niazulnaim.pages.dev) · [GitHub](https://github.com/Niazul11)
 
 ## License
 
