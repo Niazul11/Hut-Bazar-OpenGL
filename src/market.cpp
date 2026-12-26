@@ -462,11 +462,11 @@ void drawTransformShearedBanner(float x, float y)
 
     glPushMatrix();
 
-    // === [REQUIREMENT: 2D TRANSFORMATION — TRANSLATION] ===
+    // Translation (2D transformation)
     // Moves the origin to the top of the pole where the flag is attached.
     glTranslatef(x + 0.015f, y - 0.20f, 0.0f);
 
-    // === [REQUIREMENT: 2D TRANSFORMATION — SHEARING] ===
+    // Shearing (2D transformation)
     // A custom column-major OpenGL matrix applies a Y-shear that varies
     // sinusoidally with T, making the flag appear to wave in the wind.
     float sv = 0.15f * sinf(T * 6.0f);

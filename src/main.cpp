@@ -43,7 +43,7 @@ void display()
     // Layer 3: Ground and background elements
     drawGround();
 
-    // === [REQUIREMENT: 2D TRANSFORMATION — REFLECTION] ===
+    // Reflection (2D transformation)
     // A matrix combining glTranslatef + glScalef with a negative Y factor
     // (-0.6f) reflects the background houses vertically about the river
     // surface (y = 0.32), simulating a water reflection effect.
@@ -70,7 +70,7 @@ void display()
 
     drawWell();
 
-    // === [REQUIREMENT: 2D TRANSFORMATION — SCALING] ===
+    // Scaling (2D transformation)
     // glScalef uniformly scales the far background trees to appear smaller,
     // creating a sense of depth in the scene.
     glPushMatrix();
@@ -161,26 +161,26 @@ void display()
 ================================================================ */
 void update(int v)
 {
-    // === [REQUIREMENT: ANIMATION] ===
+    // Animation
     // T is incremented every frame and used by all animated elements
     // (cloud positions, bird flapping, tree sway, flag waving, etc.)
     T += 0.028f;
 
-    // === [REQUIREMENT: ANIMATION — CLOUD MOVEMENT] ===
+    // Animation: cloud movement
     for(int i = 0; i < 9; i++)
     {
         cX[i] += cSpd[i];
         if(cX[i] > 6.5f) { cX[i] = -6.5f; cY[i] = 0.70f+0.20f*((float)rand()/RAND_MAX); }
     }
 
-    // === [REQUIREMENT: ANIMATION — BIRD MOVEMENT] ===
+    // Animation: bird movement
     for(int i = 0; i < 6; i++)
     {
         bX[i] += bSpd[i];
         if(bX[i] > 5.5f) { bX[i] = -5.5f; bY[i] = 0.58f+0.24f*((float)rand()/RAND_MAX); }
     }
 
-    // === [REQUIREMENT: ANIMATION — PEDESTRIAN MOVEMENT] ===
+    // Animation: pedestrian movement
     for(int i = 0; i < 32; i++)
     {
         ppl[i].x += ppl[i].spd * (float)ppl[i].dir;
@@ -189,7 +189,7 @@ void update(int v)
         if(ppl[i].x < -4.9f) ppl[i].dir =  1;
     }
 
-    // === [REQUIREMENT: ANIMATION — DOG MOVEMENT] ===
+    // Animation: dog movement
     if(dogState == 0)
     {
         dogX += 0.0038f * (float)dogDir;
@@ -199,7 +199,7 @@ void update(int v)
     }
     else { dogTimer -= 1.0f; if(dogTimer <= 0) dogState = 0; }
 
-    // === [REQUIREMENT: ANIMATION — GOAT MOVEMENT] ===
+    // Animation: goat movement
     for(int g = 0; g < 2; g++)
     {
         if(goatState2[g] == 0)
@@ -213,7 +213,7 @@ void update(int v)
         else { goatTimer2[g] -= 1.0f; if(goatTimer2[g] <= 0) goatState2[g] = 0; }
     }
 
-    // === [REQUIREMENT: ANIMATION — BOAT MOVEMENT] ===
+    // Animation: boat movement
     for(int i = 0; i < 3; i++)
     {
         boatX[i] += boatSpd[i] * (float)boatDir3[i];
@@ -222,10 +222,10 @@ void update(int v)
         if(boatX[i] < -5.0f) boatDir3[i] =  1;
     }
 
-    // === [REQUIREMENT: ANIMATION — TREE SWAY] ===
+    // Animation: tree sway
     treeSway = sinf(T * 1.4f);
 
-    // === [REQUIREMENT: ANIMATION — RAIN & LIGHTNING] ===
+    // Animation: rain and lightning
     if(isRaining)
     {
         for(int i = 0; i < MAX_RAIN; i++)
@@ -247,7 +247,7 @@ void update(int v)
     }
     if(lightningActive) { lightningTimer -= 0.028f; if(lightningTimer <= 0.0f) { lightningActive = 0; lightningTimer = 0.0f; } }
 
-    // === [REQUIREMENT: ANIMATION — VEHICLE MOVEMENT & WHEEL ROTATION] ===
+    // Animation: vehicle movement and wheel rotation
     vanX  += vanSpd  * (float)vanDir;
     vanWheelAng  -= 0.05f * (float)vanDir;
     if(vanX  >  7.0f) vanDir  = -1;

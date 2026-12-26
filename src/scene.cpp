@@ -14,7 +14,7 @@ int   cartDir = -1;
 float cartSpd = 0.003f;
 float cartWheelAng = 0.0f;
 
-// === [REQUIREMENT: ANIMATION] === Global time accumulator T drives all
+// Animation: the global time accumulator T drives all
 // time-based animations (cloud movement, bird flapping, flag waving, etc.)
 float T = 0.0f;
 

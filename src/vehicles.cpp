@@ -14,7 +14,7 @@ void drawSpokeWheel(float wx, float wy, float r, float angle,
     col(cr, cg, cb);           fillCircle(wx, wy, r * 0.8f, 16);
     col(0.1f, 0.1f, 0.1f);    fillCircle(wx, wy, r * 0.2f, 10);
 
-    // === [REQUIREMENT: ALGORITHM 1 — MIDPOINT CIRCLE ALGORITHM] ===
+    // Midpoint circle algorithm
     // The outer rim outline of each wheel is drawn using
     // drawCircleMidpoint(), which implements the Midpoint Circle Algorithm.
     col(0.2f, 0.2f, 0.2f);
@@ -22,14 +22,14 @@ void drawSpokeWheel(float wx, float wy, float r, float angle,
     drawCircleMidpoint(wx, wy, r);
     glPointSize(1.0f);
 
-    // === [REQUIREMENT: 2D TRANSFORMATION — ROTATION] ===
+    // Rotation (2D transformation)
     // glRotatef rotates the coordinate system by the current wheel angle
     // so that the spokes physically spin as the vehicle moves.
     glLineWidth(1.5f);
     col(0.2f, 0.2f, 0.2f);
     glPushMatrix();
 
-    // === [REQUIREMENT: 2D TRANSFORMATION — TRANSLATION] ===
+    // Translation (2D transformation)
     // glTranslatef moves the origin to the wheel centre so that
     // the rotation and spoke drawing are centred correctly.
     glTranslatef(wx, wy, 0.0f);

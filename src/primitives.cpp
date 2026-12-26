@@ -1,7 +1,7 @@
 // Basic shapes, the two drawing algorithms and the signboard.
 #include "primitives.h"
 
-// === [REQUIREMENT: GRAPHICS PRIMITIVE — GL_TRIANGLE_FAN] ===
+// GL_TRIANGLE_FAN
 // fillCircle uses GL_TRIANGLE_FAN to draw a solid filled circle.
 void fillCircle(float cx, float cy, float r, int s)
 {
@@ -15,7 +15,7 @@ void fillCircle(float cx, float cy, float r, int s)
     glEnd();
 }
 
-// === [REQUIREMENT: GRAPHICS PRIMITIVE — GL_LINE_LOOP] ===
+// GL_LINE_LOOP
 void strokeCircle(float cx, float cy, float r, int s)
 {
     glBegin(GL_LINE_LOOP);
@@ -39,7 +39,7 @@ void fillEllipse(float cx, float cy, float rx, float ry, int s)
     glEnd();
 }
 
-// === [REQUIREMENT: GRAPHICS PRIMITIVE — GL_QUADS] ===
+// GL_QUADS
 // rect() is used throughout the scene to draw rectangular shapes.
 void rect(float x1, float y1, float x2, float y2)
 {
@@ -51,7 +51,7 @@ void rect(float x1, float y1, float x2, float y2)
     glEnd();
 }
 
-// === [REQUIREMENT: GRAPHICS PRIMITIVE — GL_TRIANGLES] ===
+// GL_TRIANGLES
 void tri(float x1, float y1, float x2, float y2, float x3, float y3)
 {
     glBegin(GL_TRIANGLES);
@@ -61,7 +61,7 @@ void tri(float x1, float y1, float x2, float y2, float x3, float y3)
     glEnd();
 }
 
-// === [REQUIREMENT: GRAPHICS PRIMITIVE — GL_LINES] ===
+// GL_LINES
 void ln(float x1, float y1, float x2, float y2)
 {
     glBegin(GL_LINES);
@@ -81,7 +81,7 @@ void drawCircleMidpoint(float xc, float yc, float r)
     int ir = (int)(r * 1000);
     int x  = ir, y = 0, err = 0;
 
-    // === [REQUIREMENT: GRAPHICS PRIMITIVE — GL_POINTS] ===
+    // GL_POINTS
     // The Midpoint Circle Algorithm plots individual pixel points
     // using GL_POINTS to construct the circle outline.
     glBegin(GL_POINTS);
@@ -115,7 +115,7 @@ void drawLineBresenham(float x1, float y1, float x2, float y2)
     int sy  = iy1 < iy2 ? 1 : -1;
     int err = (dx > dy ? dx : -dy) / 2, e2;
 
-    // === [REQUIREMENT: GRAPHICS PRIMITIVE — GL_POINTS] ===
+    // GL_POINTS
     // Bresenham's algorithm rasterises the line as discrete GL_POINTS.
     glBegin(GL_POINTS);
     for(;;)
@@ -161,7 +161,7 @@ void drawSignboard(float cx, float cy, float bw, float bh,
     {
         col(tr, tg, tb);
 
-        // === [REQUIREMENT: 2D TRANSFORMATION — TRANSLATION & SCALING] ===
+        // Translation and scaling (2D transformation)
         // glTranslatef positions the text label on the signboard.
         // glScalef scales the GLUT stroke font to the desired size.
         glPushMatrix();

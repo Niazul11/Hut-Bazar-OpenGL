@@ -127,7 +127,7 @@ void drawCloud(float cx, float cy, float sc, int type)
 ================================================================ */
 void drawBird(float bx, float by, float ph, float sc)
 {
-    // === [REQUIREMENT: ANIMATION] ===
+    // Animation
     // Bird wing flapping is driven by sinf(T * flapSpd + ph),
     // creating a continuous flapping motion for each bird.
     float flapSpd = 12.0f;
@@ -154,7 +154,7 @@ void drawBird(float bx, float by, float ph, float sc)
     glVertex2f(-0.12f, -0.02f);
     glEnd();
 
-    // === [REQUIREMENT: GRAPHICS PRIMITIVE — GL_POLYGON] ===
+    // GL_POLYGON
     // The bird body is drawn as a GL_POLYGON (ellipse approximation).
     col(0.28f, 0.28f, 0.32f);
     glBegin(GL_POLYGON);
@@ -407,7 +407,7 @@ void drawPalmTree(float tx, float ty, float sc)
 ================================================================ */
 void drawBambooFence(float fx, float fy, float fw)
 {
-    // === [REQUIREMENT: ALGORITHM 2 — BRESENHAM LINE ALGORITHM] ===
+    // Bresenham line algorithm
     // The two horizontal bamboo rails are rasterised using
     // drawLineBresenham() which implements Bresenham's algorithm.
     col(0.62f, 0.46f, 0.20f);
