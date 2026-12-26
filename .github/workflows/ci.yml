@@ -2,7 +2,6 @@ name: CI
 
 on:
   push:
-    branches: [main]
   pull_request:
 
 permissions:
@@ -14,6 +13,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Install FreeGLUT
-        run: sudo apt-get update && sudo apt-get install -y freeglut3-dev
+        run: sudo apt-get update && sudo apt-get install -y freeglut3-dev xvfb
       - name: Compile
-        run: g++ src/main.cpp -o hut_bazar -lglut -lGLU -lGL
+        run: g++ -Wall src/*.cpp -o hut_bazar -lglut -lGLU -lGL
+      - name: Run the scene for 5 seconds
+        # timeout ends the program with code 124, which means it was still running and did not crash.
+        run: xvfb-run -a timeout 5 ./hut_bazar || [ $? -eq 124 ]

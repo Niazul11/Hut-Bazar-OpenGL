@@ -49,7 +49,7 @@ You need a C++ compiler and FreeGLUT.
 **Windows (MinGW)**
 
 ```bash
-g++ src/main.cpp -o hut_bazar.exe -lfreeglut -lglu32 -lopengl32
+g++ src/*.cpp -o hut_bazar.exe -lfreeglut -lglu32 -lopengl32
 ./hut_bazar.exe
 ```
 
@@ -57,7 +57,7 @@ g++ src/main.cpp -o hut_bazar.exe -lfreeglut -lglu32 -lopengl32
 
 ```bash
 sudo apt install g++ freeglut3-dev
-g++ src/main.cpp -o hut_bazar -lglut -lGLU -lGL
+g++ src/*.cpp -o hut_bazar -lglut -lGLU -lGL
 ./hut_bazar
 ```
 
@@ -65,7 +65,16 @@ g++ src/main.cpp -o hut_bazar -lglut -lGLU -lGL
 
 ```text
 Hut-Bazar-OpenGL/
-├── src/main.cpp        # the whole scene, animation and keyboard controls
+├── src/
+│   ├── main.cpp        # window, drawing order, animation loop and keyboard controls
+│   ├── scene.*         # positions, speeds and colours of everything that moves
+│   ├── primitives.*    # basic shapes, midpoint circle and Bresenham's line
+│   ├── landscape.*     # sky, clouds, birds, river, houses, trees and the fence
+│   ├── market.*        # shops, cattle market and decorations
+│   ├── people.*        # customers, shopkeepers and walking people
+│   ├── animals.*       # cow, goat and dog
+│   ├── vehicles.*      # rickshaw van and hand cart
+│   └── effects.*       # street lamps, night glow, rain and lightning
 └── screenshots/        # images used in this README
 ```
 
