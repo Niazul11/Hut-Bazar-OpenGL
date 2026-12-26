@@ -1,31 +1,72 @@
-# 🛖 Hut Bazar: 2D Rural Market Simulation
+# Hut Bazar
 
-<img src="screenshots/preview1.png" width="100%">
-<br><br>
-<img src="screenshots/preview2.png" width="100%">
+**A 2D rural Bangladeshi market in C++ and OpenGL**
 
-A dynamic 2D computer graphics simulation of a traditional Bangladeshi rural market (Hut Bazar), built from scratch using **C++** and **OpenGL/GLUT**. 
+An animated village market (*hut bazar*) drawn entirely with OpenGL primitives, without image files or a game engine. It was built to practise the core algorithms of a computer graphics course in one scene.
 
-## ✨ Key Features & Algorithms
-* **Algorithmic Rendering:** * Midpoint Circle Algorithm utilized for accurate wheel rim drawing without trigonometric overhead.
-  * Bresenham's Line Algorithm implemented for rendering environmental assets like bamboo fences.
-* **Matrix Transformations:** Includes Translation, Rotation, Scaling, Reflection (water effect), and Shearing (waving flag).
-* **Dynamic Environment:** Interactive Day/Night cycles and a randomized rain/lightning weather system.
-* **Kinematic Animations:** Time-based functions drive cloud movement, bird flapping, animal walking, and vehicle wheel rotation.
+<p align="center">
+  <img src="screenshots/preview1.png" alt="The market by day, with shops, customers, a rickshaw van and the cattle market" width="100%">
+</p>
+<p align="center">
+  <img src="screenshots/preview2.png" alt="The same market at night, with lamps lit and a crescent moon" width="100%">
+</p>
 
-## 🎮 Controls
-* `[D]` - Switch to Day mode
-* `[N]` - Switch to Night mode
-* `[R]` - Toggle Rain system
-* `[L]` - Trigger Lightning strike
-* `[Q] / [ESC]` - Quit simulation
+## Features
 
-## 🛠️ Tech Stack
-* C++
-* OpenGL
-* FreeGLUT
+- **The market:** ten shops (grocery, sweets, tea, fish, meat, vegetables, pharmacy and more), a cattle market, shopkeepers, customers, a rickshaw van and a hand cart.
+- **Day and night:** the sky, sun, moon, stars and lamps change with the time of day.
+- **Weather:** rain, plus lightning bolts with a random shape.
+- **Animation:** clouds, birds, people, vehicles and boats on the river.
 
-## 🚀 How to Run (Windows / MinGW)
-Compile using the following command:
+## Graphics techniques
+
+| Technique | Where it is used |
+|---|---|
+| Midpoint circle algorithm | Wheel rims of the van and the hand cart |
+| Bresenham's line algorithm | Rails of the bamboo fence |
+| Translation and rotation | Moving vehicles and turning wheels |
+| Scaling | Signboards and the smaller trees in the background |
+| Reflection | Background houses mirrored in the river |
+| Shearing | The waving Bangladesh flag |
+| Alpha blending | Lamp glow and the night overlay |
+
+## Controls
+
+| Key | Action |
+|---|---|
+| `D` | Day |
+| `N` | Night |
+| `R` | Rain on or off |
+| `L` | Lightning |
+| `Q` or `Esc` | Quit |
+
+## Build and run
+
+You need a C++ compiler and FreeGLUT.
+
+**Windows (MinGW)**
+
 ```bash
 g++ src/main.cpp -o hut_bazar.exe -lfreeglut -lglu32 -lopengl32
+./hut_bazar.exe
+```
+
+**Linux (Debian or Ubuntu)**
+
+```bash
+sudo apt install g++ freeglut3-dev
+g++ src/main.cpp -o hut_bazar -lglut -lGLU -lGL
+./hut_bazar
+```
+
+## Project structure
+
+```text
+Hut-Bazar-OpenGL/
+├── src/main.cpp        # the whole scene, animation and keyboard controls
+└── screenshots/        # images used in this README
+```
+
+## Author
+
+**Md. Niazul Islam Naim** · [Portfolio](https://niazulnaimportfolio.vercel.app) · [GitHub](https://github.com/Niazul11)
