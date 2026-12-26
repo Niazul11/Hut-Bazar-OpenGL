@@ -1,5 +1,7 @@
 # Hut Bazar
 
+[![CI](https://github.com/Niazul11/Hut-Bazar-OpenGL/actions/workflows/ci.yml/badge.svg)](https://github.com/Niazul11/Hut-Bazar-OpenGL/actions/workflows/ci.yml)
+
 **A 2D rural Bangladeshi market in C++ and OpenGL**
 
 An animated village market (*hut bazar*) drawn entirely with OpenGL primitives, without image files or a game engine. It was built to practise the core algorithms of a computer graphics course in one scene.
